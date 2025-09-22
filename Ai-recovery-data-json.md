@@ -1,260 +1,101 @@
-{
-  "anaheim": {
-    "address": "FV9aAVcF157mf2mKn9BiU9LDCkxuTwsD9wU6BdcDRv6R",
-    "metadata": {
-      "name": "anaheim",
-      "version": "0.2.0",
-      "spec": "0.1.0",
-      "description": "Created with Anchor — Anaheim core + Liquidity Mining & Timelock LP for R=3.57/SOL"
-    },
-    "docs": [
-      "─── PROGRAMME PRINCIPAL ────────────────────────────────────────────────────",
-      "Ajout: mining SOL -> ajout LP Raydium R=3.57/SOL avec verrouillage >= 3 mois.",
-      "Matching 1:1 en valeur de R=3.57 (mint/treasury) + bonus selon plan (3,6,9,12,18,24 mois)."
-    ],
-    "instructions": [
-      {
-        "name": "close",
-        "discriminator": [98,165,201,177,108,65,206,96],
-        "accounts": [
-          { "name": "anaheim", "writable": true },
-          { "name": "payer", "writable": true, "signer": true }
-        ],
-        "args": []
-      },
-      {
-        "name": "createPost",
-        "discriminator": [123,92,184,29,231,24,15,202],
-        "accounts": [
-          { "name": "postAccount", "writable": true, "signer": true },
-          { "name": "user", "writable": true, "signer": true },
-          { "name": "systemProgram", "address": "11111111111111111111111111111111" }
-        ],
-        "args": [{ "name": "content", "type": "string" }]
-      },
-      {
-        "name": "createUser",
-        "discriminator": [108,227,130,130,252,109,75,218],
-        "accounts": [
-          { "name": "userAccount", "writable": true, "signer": true },
-          { "name": "authority", "writable": true, "signer": true },
-          { "name": "systemProgram", "address": "11111111111111111111111111111111" }
-        ],
-        "args": [{ "name": "username", "type": "string" }]
-      },
-      {
-        "name": "decrement",
-        "discriminator": [106,227,168,59,248,27,150,101],
-        "accounts": [{ "name": "anaheim", "writable": true }],
-        "args": []
-      },
-      {
-        "name": "increment",
-        "discriminator": [11,18,104,9,104,174,59,33],
-        "accounts": [{ "name": "anaheim", "writable": true }],
-        "args": []
-      },
-      {
-        "name": "initialize",
-        "discriminator": [175,175,109,31,13,152,155,237],
-        "accounts": [
-          { "name": "anaheim", "writable": true, "signer": true },
-          { "name": "payer", "writable": true, "signer": true },
-          { "name": "systemProgram", "address": "11111111111111111111111111111111" }
-        ],
-        "args": []
-      },
-      {
-        "name": "set",
-        "discriminator": [198,51,53,241,116,29,126,194],
-        "accounts": [{ "name": "anaheim", "writable": true }],
-        "args": [{ "name": "value", "type": "u64" }]
-      },
-      {
-        "name": "setPoolConfig",
-        "discriminator": [41,5,210,134,7,91,22,199],
-        "accounts": [
-          { "name": "authority", "signer": true },
-          { "name": "poolConfig", "writable": true, "pda": { "seeds": [ { "kind": "const", "value": "pool_config" } ] } },
-          { "name": "r357Mint" },
-          { "name": "r357Treasury", "writable": true },
-          { "name": "pythOrSwitchboardPrice", "optional": true },
-          { "name": "raydiumProgram" },
-          { "name": "ammId" },
-          { "name": "ammAuthority" },
-          { "name": "lpMint" },
-          { "name": "ammOpenOrders", "optional": true },
-          { "name": "ammTargetOrders", "optional": true },
-          { "name": "coinVault" },
-          { "name": "pcVault" }
-        ],
-        "args": [
-          { "name": "minLockMonths", "type": "u8" },
-          { "name": "feeBpsOnEmergencyUnlock", "type": "u16" }
-        ]
-      },
-      {
-        "name": "setPlans",
-        "discriminator": [77,152,9,200,31,90,244,11],
-        "accounts": [
-          { "name": "authority", "signer": true },
-          { "name": "poolConfig", "writable": true, "pda": { "seeds": [ { "kind": "const", "value": "pool_config" } ] } }
-        ],
-        "args": [
-          {
-            "name": "plans",
-            "type": {
-              "vec": { "defined": "LockPlan" }
-            }
-          }
-        ]
-      },
-      {
-        "name": "depositMiningAndLock",
-        "discriminator": [12,201,33,49,88,147,20,199],
-        "accounts": [
-          { "name": "poolConfig", "writable": true, "pda": { "seeds": [ { "kind": "const", "value": "pool_config" } ] } },
-          { "name": "lockPosition", "writable": true, "pda": { "seeds": [ { "kind": "account", "path": "user" }, { "kind": "arg", "path": "nonce" } ] } },
-          { "name": "user", "signer": true, "writable": true },
-          { "name": "userSolSource", "writable": true },
-          { "name": "userR357Ata", "writable": true },
-          { "name": "r357Mint", "writable": true },
-          { "name": "r357Treasury", "writable": true },
-          { "name": "lpMint", "writable": true },
-          { "name": "userLpAta", "writable": true },
-          { "name": "pythOrSwitchboardPrice", "optional": true },
-          { "name": "raydiumProgram" },
-          { "name": "ammId" },
-          { "name": "ammAuthority" },
-          { "name": "ammOpenOrders", "optional": true },
-          { "name": "ammTargetOrders", "optional": true },
-          { "name": "coinVault", "writable": true },
-          { "name": "pcVault", "writable": true },
-          { "name": "tokenProgram", "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" },
-          { "name": "associatedTokenProgram", "optional": true },
-          { "name": "systemProgram", "address": "11111111111111111111111111111111" },
-          { "name": "rent", "optional": true }
-        ],
-        "args": [
-          { "name": "planMonths", "type": "u16" },
-          { "name": "solAmountLamports", "type": "u64" },
-          { "name": "minLpOut", "type": "u64" },
-          { "name": "nonce", "type": "u64" }
-        ]
-      },
-      {
-        "name": "claimAfterMaturity",
-        "discriminator": [200,17,55,120,9,44,231,5],
-        "accounts": [
-          { "name": "poolConfig", "pda": { "seeds": [ { "kind": "const", "value": "pool_config" } ] } },
-          { "name": "lockPosition", "writable": true },
-          { "name": "user", "signer": true, "writable": true },
-          { "name": "userLpAta", "writable": true },
-          { "name": "userR357Ata", "writable": true },
-          { "name": "r357Mint", "writable": true },
-          { "name": "r357Treasury", "writable": true },
-          { "name": "tokenProgram", "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }
-        ],
-        "args": []
-      },
-      {
-        "name": "emergencyUnlockWithPenalty",
-        "discriminator": [33,244,199,10,88,1,90,177],
-        "accounts": [
-          { "name": "poolConfig", "writable": true, "pda": { "seeds": [ { "kind": "const", "value": "pool_config" } ] } },
-          { "name": "lockPosition", "writable": true },
-          { "name": "user", "signer": true, "writable": true },
-          { "name": "penaltyCollector", "writable": true },
-          { "name": "tokenProgram", "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" }
-        ],
-        "args": []
-      }
-    ],
-    "accounts": [
-      { "name": "anaheimAccount", "discriminator": [26,253,236,239,22,181,47,158] },
-      { "name": "postAccount", "discriminator": [85,236,139,84,240,243,196,23] },
-      { "name": "userAccount", "discriminator": [211,33,136,16,186,110,242,127] },
-      { "name": "poolConfig", "discriminator": [71,10,144,222,3,199,11,60] },
-      { "name": "lockPosition", "discriminator": [129,44,5,210,7,201,88,2] }
-    ],
-    "errors": [
-      { "code": 6000, "name": "alreadyVoted", "msg": "User has already voted." },
-      { "code": 6001, "name": "invalidContent", "msg": "Invalid content." },
-      { "code": 6002, "name": "contentTooLong", "msg": "Content too long." },
-      { "code": 6003, "name": "usernameTooLong", "msg": "Username too long." },
-      { "code": 6004, "name": "invalidUsername", "msg": "Invalid username." },
-      { "code": 6005, "name": "usernameTooShort", "msg": "Username too short dude!" },
-      { "code": 6006, "name": "overflow", "msg": "Overflow occurred." },
-      { "code": 6007, "name": "underflow", "msg": "Underflow occurred." },
-      { "code": 6008, "name": "usernameExists", "msg": "Username already exists." },
-      { "code": 6009, "name": "unauthorized", "msg": "Unauthorized action." },
-      { "code": 6010, "name": "invalidAuthority", "msg": "Invalid authority on post." },
-      { "code": 6100, "name": "planTooShort", "msg": "Plan en dessous du minimum autorisé." },
-      { "code": 6101, "name": "planNotFound", "msg": "Plan introuvable." },
-      { "code": 6102, "name": "priceUnavailable", "msg": "Prix non disponible." },
-      { "code": 6103, "name": "slippageExceeded", "msg": "Slippage max dépassé." },
-      { "code": 6104, "name": "lockNotMatured", "msg": "Période de lock non terminée." }
-    ],
-    "types": [
-      {
-        "name": "anaheimAccount",
-        "type": {
-          "kind": "struct",
-          "fields": [
-            { "name": "authority", "type": "pubkey" },
-            { "name": "count", "type": "u64" },
-            { "name": "value", "type": "u8" }
-          ]
-        }
-      },
-      {
-        "name": "postAccount",
-        "type": {
-          "kind": "struct",
-          "fields": [
-            { "name": "content", "type": "string" },
-            { "name": "author", "type": "pubkey" },
-            { "name": "timestamp", "type": "i64" }
-          ]
-        }
-      },
-      {
-        "name": "userAccount",
-        "type": {
-          "kind": "struct",
-          "fields": [
-            { "name": "name", "type": "string" },
-            { "name": "userAuthority", "type": "pubkey" }
-          ]
-        }
-      },
-      {
-        "name": "LockPlan",
-        "type": {
-          "kind": "struct",
-          "fields": [
-            { "name": "months", "type": "u16" },
-            { "name": "bonusR357Bps", "type": "u16" }
-          ]
-        }
-      },
-      {
-        "name": "poolConfig",
-        "type": {
-          "kind": "struct",
-          "fields": [
-            { "name": "authority", "type": "pubkey" },
-            { "name": "r357Mint", "type": "pubkey" },
-            { "name": "r357Treasury", "type": "pubkey" },
-            { "name": "pythOrSwitchboardPrice", "type": { "option": "pubkey" } },
-            { "name": "raydiumProgram", "type": "pubkey" },
-            { "name": "ammId", "type": "pubkey" },
-            { "name": "ammAuthority", "type": "pubkey" },
-            { "name": "lpMint", "type": "pubkey" },
-            { "name": "coinVault", "type": "pubkey" }
-          ]
-        }
-      }
-    ]
-  }
-}
+# Anaheim
+
+**Adresse :** FV9aAVcF157mf2mKn9BiU9LDCkxuTwsD9wU6BdcDRv6R  
+**Version :** 0.2.0  
+**Spec :** 0.1.0  
+**Description :** Created with Anchor — Anaheim core + Liquidity Mining & Timelock LP for R=3.57/SOL
+
+## Sommaire du programme principal
+- Ajout : mining SOL → ajout LP Raydium R=3.57/SOL avec verrouillage ≥ 3 mois
+- Matching 1:1 en valeur de R=3.57 (mint/treasury) + bonus selon plan (3,6,9,12,18,24 mois)
+
+## Instructions
+
+### Gestion de compte
+| Instruction | Discriminator | Comptes | Arguments |
+|------------|---------------|--------|----------|
+| close | [98,165,201,177,108,65,206,96] | anaheim (writable), payer (writable, signer) | - |
+| createUser | [108,227,130,130,252,109,75,218] | userAccount (writable, signer), authority (writable, signer), systemProgram | username: string |
+| createPost | [123,92,184,29,231,24,15,202] | postAccount (writable, signer), user (writable, signer), systemProgram | content: string |
+
+### Opérations de compteur
+| Instruction | Discriminator | Comptes | Arguments |
+|------------|---------------|--------|----------|
+| increment | [11,18,104,9,104,174,59,33] | anaheim (writable) | - |
+| decrement | [106,227,168,59,248,27,150,101] | anaheim (writable) | - |
+| set | [198,51,53,241,116,29,126,194] | anaheim (writable) | value: u64 |
+
+### Initialisation
+| Instruction | Discriminator | Comptes | Arguments |
+|------------|---------------|--------|----------|
+| initialize | [175,175,109,31,13,152,155,237] | anaheim (writable, signer), payer (writable, signer), systemProgram | - |
+
+### Gestion des pools et plans
+| Instruction | Discriminator | Comptes | Arguments |
+|------------|---------------|--------|----------|
+| setPoolConfig | [41,5,210,134,7,91,22,199] | authority (signer), poolConfig (writable, PDA), r357Mint, r357Treasury (writable), pythOrSwitchboardPrice (optional), raydiumProgram, ammId, ammAuthority, lpMint, ammOpenOrders (optional), ammTargetOrders (optional), coinVault, pcVault | minLockMonths: u8, feeBpsOnEmergencyUnlock: u16 |
+| setPlans | [77,152,9,200,31,90,244,11] | authority (signer), poolConfig (writable, PDA) | plans: vec<LockPlan> |
+
+### Dépôt et retrait
+| Instruction | Discriminator | Comptes | Arguments |
+|------------|---------------|--------|----------|
+| depositMiningAndLock | [12,201,33,49,88,147,20,199] | poolConfig (writable, PDA), lockPosition (writable, PDA), user (signer, writable), userSolSource (writable), userR357Ata (writable), r357Mint (writable), r357Treasury (writable), lpMint (writable), userLpAta (writable), pythOrSwitchboardPrice (optional), raydiumProgram, ammId, ammAuthority, ammOpenOrders (optional), ammTargetOrders (optional), coinVault (writable), pcVault (writable), tokenProgram, associatedTokenProgram (optional), systemProgram, rent (optional) | planMonths: u16, solAmountLamports: u64, minLpOut: u64, nonce: u64 |
+| claimAfterMaturity | [200,17,55,120,9,44,231,5] | poolConfig (PDA), lockPosition (writable), user (signer, writable), userLpAta (writable), userR357Ata (writable), r357Mint (writable), r357Treasury (writable), tokenProgram | - |
+| emergencyUnlockWithPenalty | [33,244,199,10,88,1,90,177] | poolConfig (writable, PDA), lockPosition (writable), user (signer, writable), penaltyCollector (writable), tokenProgram | - |
+
+## Comptes
+- anaheimAccount : [26,253,236,239,22,181,47,158]  
+- postAccount : [85,236,139,84,240,243,196,23]  
+- userAccount : [211,33,136,16,186,110,242,127]  
+- poolConfig : [71,10,144,222,3,199,11,60]  
+- lockPosition : [129,44,5,210,7,201,88,2]  
+
+## Types de données
+**AnaheimAccount**
+- authority : pubkey  
+- count : u64  
+- value : u8  
+
+**PostAccount**
+- content : string  
+- author : pubkey  
+- timestamp : i64  
+
+**UserAccount**
+- name : string  
+- userAuthority : pubkey  
+
+**LockPlan**
+- months : u16  
+- bonusR357Bps : u16  
+
+**PoolConfig**
+- authority : pubkey  
+- r357Mint : pubkey  
+- r357Treasury : pubkey  
+- pythOrSwitchboardPrice : Option<pubkey>  
+- raydiumProgram : pubkey  
+- ammId : pubkey  
+- ammAuthority : pubkey  
+- lpMint : pubkey  
+- coinVault : pubkey  
+
+## Erreurs
+| Code | Nom | Message |
+|------|-----|---------|
+| 6000 | alreadyVoted | User has already voted |
+| 6001 | invalidContent | Invalid content |
+| 6002 | contentTooLong | Content too long |
+| 6003 | usernameTooLong | Username too long |
+| 6004 | invalidUsername | Invalid username |
+| 6005 | usernameTooShort | Username too short dude! |
+| 6006 | overflow | Overflow occurred |
+| 6007 | underflow | Underflow occurred |
+| 6008 | usernameExists | Username already exists |
+| 6009 | unauthorized | Unauthorized action |
+| 6010 | invalidAuthority | Invalid authority on post |
+| 6100 | planTooShort | Plan en dessous du minimum autorisé |
+| 6101 | planNotFound | Plan introuvable |
+| 6102 | priceUnavailable | Prix non disponible |
+| 6103 | slippageExceeded | Slippage max dépassé |
+| 6104 | lockNotMatured | Période de lock non terminée |
